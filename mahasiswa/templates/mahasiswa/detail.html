@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Profil Mahasiswa{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card border-0 shadow-lg rounded-4">
+        <div class="card-body p-5">
+          <div class="row align-items-center">
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+              <div class="position-relative d-inline-block">
+                <img src="{{ foto_url }}" alt="Foto Profil" class="rounded-circle border border-3 border-primary shadow" style="width: 180px; height: 180px; object-fit: cover;">
+                <a href="{% url 'mahasiswa:edit_foto_mahasiswa' mahasiswa.pk %}" class="btn btn-sm btn-primary rounded-circle position-absolute" style="bottom: 5px; right: 5px;" title="Edit Foto">
+                  <i class="fas fa-camera"></i>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <h2 class="fw-bold text-primary mb-2">{{ mahasiswa.nama }}</h2>
+              <hr class="mb-3">
+              <div class="mb-2"><span class="fw-semibold text-secondary">NPM:</span> {{ mahasiswa.npm }}</div>
+              <div class="mb-2"><span class="fw-semibold text-secondary">Email:</span> {{ mahasiswa.email }}</div>
+              <div class="mb-2"><span class="fw-semibold text-secondary">No HP:</span> {{ mahasiswa.nohp }}</div>
+              <div class="mb-2"><span class="fw-semibold text-secondary">Jurusan:</span> {{ mahasiswa.jurusan }}</div>
+              <div class="mb-2"><span class="fw-semibold text-secondary">Alamat:</span> {{ mahasiswa.alamat }}</div>
+              <div class="mt-4">
+                <a href="{% url 'mahasiswa:edit_mahasiswa' mahasiswa.pk %}" class="btn btn-warning btn-sm me-2">
+                  <i class="fas fa-edit me-1"></i>Edit Data
+                </a>
+                <a href="{% url 'mahasiswa:input_mahasiswa' %}" class="btn btn-secondary btn-sm">
+                  <i class="fas fa-arrow-left me-1"></i>Kembali
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

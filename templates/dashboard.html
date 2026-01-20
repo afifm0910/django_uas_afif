@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary mb-3">Selamat Datang di Sistem Akademik</h2>
+            <p class="lead text-secondary">Silakan pilih menu di bawah untuk mengelola data dosen dan mahasiswa.</p>
+        </div>
+        <div class="row mb-5 g-3">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body py-4">
+                        <i class="fas fa-chalkboard-teacher fa-2x text-primary mb-2"></i>
+                        <h6 class="fw-bold mb-1">Jumlah Dosen</h6>
+                        <div class="display-5 fw-bold text-primary">{{ jumlah_dosen }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body py-4">
+                        <i class="fas fa-user-graduate fa-2x text-success mb-2"></i>
+                        <h6 class="fw-bold mb-1">Jumlah Mahasiswa</h6>
+                        <div class="display-5 fw-bold text-success">{{ jumlah_mahasiswa }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm text-center">
+                    <div class="card-body py-4">
+                        <i class="fas fa-book fa-2x text-warning mb-2"></i>
+                        <h6 class="fw-bold mb-1">Jumlah Mata Kuliah</h6>
+                        <div class="display-5 fw-bold text-warning">{{ jumlah_mk }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <a href="{% url 'dosen:input_dosen' %}" class="text-decoration-none">
+                    <div class="card shadow-sm h-100 border-0 hover-shadow">
+                        <div class="card-body text-center py-5">
+                            <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title fw-bold mb-2">Input Dosen</h5>
+                            <p class="card-text text-secondary">Tambah, edit, dan kelola data dosen dengan mudah.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="{% url 'mahasiswa:input_mahasiswa' %}" class="text-decoration-none">
+                    <div class="card shadow-sm h-100 border-0 hover-shadow">
+                        <div class="card-body text-center py-5">
+                            <i class="fas fa-user-graduate fa-3x text-success mb-3"></i>
+                            <h5 class="card-title fw-bold mb-2">Input Mahasiswa</h5>
+                            <p class="card-text text-secondary">Tambah, edit, dan kelola data mahasiswa secara efisien.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        Data Mata Kuliah
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Nama Mata Kuliah</th>
+                                        <th>Kode</th>
+                                        <th>SKS</th>
+                                        <th>Dosen Pengampu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for mk in semua_matakuliah %}
+                                    <tr>
+                                        <td>{{ mk.nama }}</td>
+                                        <td>{{ mk.kode }}</td>
+                                        <td>{{ mk.sks }}</td>
+                                        <td>{{ mk.dosen }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4" class="text-center">Belum ada data mata kuliah.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

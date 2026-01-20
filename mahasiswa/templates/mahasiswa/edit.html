@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Edit Mahasiswa{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-lg-7 col-xl-6">
+        <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-body p-5">
+                <div class="mb-4 text-center">
+                    <span class="d-inline-block bg-primary bg-gradient rounded-circle p-3 mb-2">
+                        <i class="fas fa-user-graduate fa-2x text-white"></i>
+                    </span>
+                    <h2 class="fw-bold text-primary mb-1">Edit Data Mahasiswa</h2>
+                    <p class="text-secondary mb-0">Perbarui data mahasiswa dengan mudah dan cepat.</p>
+                </div>
+                <form method="POST" class="needs-validation" novalidate autocomplete="off">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <strong><i class="fas fa-exclamation-triangle me-2"></i>Error:</strong> Silakan perbaiki error berikut.<br>
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label for="nama" class="form-label">Nama Lengkap</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="nama" name="nama" value="{{ form.nama.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="npm" class="form-label">NPM</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                <input type="text" class="form-control" id="npm" name="npm" value="{{ form.npm.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ form.email.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nohp" class="form-label">No. Handphone</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                <input type="tel" class="form-control" id="nohp" name="nohp" value="{{ form.nohp.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label for="alamat" class="form-label">Alamat</label>
+                            <textarea class="form-control" id="alamat" name="alamat" rows="3" required>{{ form.alamat.value|default:'' }}</textarea>
+                        </div>
+                        <div class="col-12">
+                            <label for="jurusan" class="form-label">Jurusan</label>
+                            <select class="form-select" id="jurusan" name="jurusan" required>
+                                <option value="">Pilih Jurusan</option>
+                                <option value="Teknik Informatika" {% if form.jurusan.value == 'Teknik Informatika' %}selected{% endif %}>Teknik Informatika</option>
+                                <option value="Sistem Informasi" {% if form.jurusan.value == 'Sistem Informasi' %}selected{% endif %}>Sistem Informasi</option>
+                                <option value="Teknik Komputer" {% if form.jurusan.value == 'Teknik Komputer' %}selected{% endif %}>Teknik Komputer</option>
+                                <option value="Manajemen Informatika" {% if form.jurusan.value == 'Manajemen Informatika' %}selected{% endif %}>Manajemen Informatika</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm"><i class="fas fa-save me-2"></i>Update</button>
+                        <a href="{% url 'mahasiswa:input_mahasiswa' %}" class="btn btn-outline-secondary btn-lg">Kembali</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

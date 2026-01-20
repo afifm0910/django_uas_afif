@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Kontak Kami{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg rounded-4 mb-4">
+        <div class="card-body p-5">
+          <h2 class="fw-bold text-primary mb-3"><i class="fas fa-envelope-open-text me-2"></i> Kontak Kami</h2>
+          <p class="lead text-secondary mb-4">Jika Anda memiliki pertanyaan, kritik, atau saran terkait Sistem Akademik Modern, silakan hubungi kami melalui form di bawah ini atau kontak resmi berikut:</p>
+          <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item"><i class="fas fa-envelope text-primary me-2"></i> Email: <a href="mailto:info@akademikmodern.com">info@akademikmodern.com</a></li>
+            <li class="list-group-item"><i class="fas fa-phone text-primary me-2"></i> Telepon: 021-12345678</li>
+            <li class="list-group-item"><i class="fas fa-map-marker-alt text-primary me-2"></i> Alamat: Jl. Kampus Modern No. 1, Indonesia</li>
+          </ul>
+          <form>
+            <div class="mb-3">
+              <label for="nama" class="form-label">Nama</label>
+              <input type="text" class="form-control" id="nama" placeholder="Nama Anda" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" placeholder="email@domain.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="pesan" class="form-label">Pesan</label>
+              <textarea class="form-control" id="pesan" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-2"></i>Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
